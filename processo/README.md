@@ -108,6 +108,14 @@ Três larguras desenhadas, nove quebras no código.
 
 ---
 
+## As telas sem anotação
+
+As mesmas seis telas, limpas, para quem quer só a interface: [telas/](telas/)
+
+[Agora](telas/agora.jpg) · [Previsão](telas/previsao.jpg) · [Radar](telas/radar.jpg) · [Locais](telas/locais.jpg) · [A folha](telas/folha.jpg) · [Busca](telas/busca.jpg)
+
+---
+
 ## Onde começar
 
 **Dois minutos:** a seção Hora e latitude. Ela explica a ideia inteira em oito quadros, sem precisar ler nada.
