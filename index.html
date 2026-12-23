@@ -371,6 +371,24 @@ body{
 /* ===== topbar ===== */
 .topbar{display:flex; align-items:center; gap:10px; justify-content:space-between; margin-bottom:22px}
 @media (min-width:760px){.topbar{margin-bottom:30px}}
+/* ===== o cabeçalho em duas linhas no telefone =====
+   Medido em 360 px: a linha do cabeçalho tem 328 px e os dois controles da
+   direita somam 176 com o intervalo. Como nenhum deles encolhe, sobravam 71 px
+   de texto para a pílula, e quem pagava a conta era o nome da cidade, que vai
+   até 166 px ("Fernando de Noronha"). Nessa largura, 25 das 79 cidades
+   chegavam com o nome cortado e 72 com a região cortada. O nome do lugar é o
+   rótulo principal do app, não é ele que cede. Abaixo de 480 px a pílula fica
+   com a linha inteira e os dois controles descem para a segunda, encostados à
+   direita, que é onde já estavam. Com os 249 px que a pílula passa a ter,
+   nenhum nome corta e só uma região ainda chega com reticências. Custa 49 px
+   de altura
+   numa página que já rola. */
+@media (max-width:479px){
+  .topbar{flex-wrap:wrap}
+  .loc-btn{flex:1 1 100%}
+  .loc-seta{margin-left:auto}
+  .topbar-tools{margin-left:auto}
+}
 /* ===== a pílula de local =====
    As duas linhas — cidade e região — não estavam empilhadas: estavam quebrando.
    Eram dois <span> em linha dentro de uma caixa estreita, e a segunda descia
@@ -1158,6 +1176,14 @@ html[data-noite="1"] .flag{box-shadow:0 0 0 1px rgba(255,255,255,.14), var(--sha
 .day-detail{overflow:hidden; height:0; transition:height .55s var(--ease)}
 .day-detail-in{padding:6px 12px 18px}
 .dd-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(122px,1fr)); gap:8px}
+/* Dos nove rótulos de condição só "sol entre nuvens" passa da coluna: mede 111
+   e tinha 107 em 360 px. Os outros oito cabem com folga. Quatro pixels não
+   valem uma palavra a menos no vocabulário inteiro do app, nem um rótulo em
+   duas linhas que estica a fileira toda; valem os quatro pixels de respiro de
+   cada lado da plaquinha, que ninguém vê sumir. */
+@media (max-width:620px){
+  .dd-stats .sheet-i{padding-left:7px; padding-right:7px}
+}
 .dd-curva{margin-top:12px}
 .day-detail .sheet-i, .day-detail .dd-curva{opacity:0}
 .day-detail.on .sheet-i{animation:ddEntra .52s var(--ease) both;
@@ -1222,7 +1248,10 @@ html[data-noite="1"] .flag{box-shadow:0 0 0 1px rgba(255,255,255,.14), var(--sha
    datas reais, e os dias que se destacam no período. */
 .trend-card{display:flex; flex-direction:column}
 .trend-weeks{margin-top:18px; display:flex; flex-direction:column; gap:10px}
-.tw{display:grid; grid-template-columns:84px minmax(0,1fr) 44px; align-items:center; gap:10px}
+/* 94 px, não 84: "23 dez – 29 dez" mede 89 e vinha cortado em toda largura,
+   não só no telefone, porque a coluna é fixa e a semana mais larga do ano é
+   sempre a mesma. A barra devolve os 10 px sem sentir. */
+.tw{display:grid; grid-template-columns:94px minmax(0,1fr) 44px; align-items:center; gap:10px}
 .tw-l{font-size:var(--fs-13); color:var(--c-ink-2); white-space:nowrap}
 .tw-bar{position:relative; height:7px; border-radius:999px; background:rgba(140,165,195,.22);
   box-shadow:inset 0 1px 2px rgba(90,120,155,.18)}
@@ -1308,10 +1337,30 @@ html[data-noite="1"] .flag{box-shadow:0 0 0 1px rgba(255,255,255,.14), var(--sha
 .wet-b{position:relative; height:8px; border-radius:999px; background:rgba(140,165,195,.24);
   overflow:hidden; box-shadow:inset 0 1px 2px rgba(90,120,155,.2)}
 .wet-b i{display:block; height:100%; border-radius:999px}
-.wet-v{display:flex; flex-direction:column; align-items:flex-end; font-size:var(--fs-15); font-weight:600;
-  color:var(--ink); font-variant-numeric:tabular-nums}
+/* Bloco, não coluna de flex. A marcação é "4,8 <em>mm/h</em><span>Moderada</span>",
+   com o espaço antes do <em>: número e unidade são uma frase só. Num flex em
+   coluna o "4,8" solto vira um item anônimo e desce sozinho, e a célula lia
+   "4,8" / "mm/h" / "Moderada" em três linhas empilhadas, com 96 px de altura
+   por cidade. Aqui a unidade volta a ser inline ao lado do número e só o
+   rótulo desce, como já acontece em .pr-v e .pd-v, que têm a mesma marcação. */
+.wet-v{display:block; text-align:right; font-size:var(--fs-15); font-weight:600;
+  line-height:1.24; color:var(--ink); font-variant-numeric:tabular-nums}
 .wet-v em{font-style:normal; font-weight:400; font-size:var(--fs-13); color:var(--ink-3)}
-.wet-v span{font-weight:400; font-size:var(--fs-13); color:var(--ink-3)}
+.wet-v span{display:block; font-weight:400; font-size:var(--fs-13); color:var(--ink-3)}
+/* ===== a lista de chuva no telefone =====
+   As quatro colunas somavam 221 px fixos (ícone, barra, valor e os três
+   intervalos) numa linha de 256, e a coluna do nome ficava com 45. Medido em
+   360 px, "Florianópolis" precisava de 88 e "Espanha · Europa" de 98: sete das
+   doze linhas chegavam cortadas, e o corte caía justamente no nome do lugar,
+   que é o que a pessoa procura na lista. A barra desce para uma segunda linha
+   em vez de sumir, porque ela é a comparação entre as cidades e some junto com
+   o motivo de a lista estar ordenada; embaixo ela ainda ganha largura, que é o
+   que uma barra quer. O nome passa a ter 118 px. */
+@media (max-width:620px){
+  .wet{grid-template-columns:30px minmax(0,1fr) 86px;
+    grid-template-areas:"i n v" ". b b"; row-gap:7px}
+  .wet-i{grid-area:i} .wet-n{grid-area:n} .wet-b{grid-area:b} .wet-v{grid-area:v}
+}
 
 .watch{margin-top:18px; padding-top:15px; border-top:1px solid rgba(120,150,185,.26);
   display:flex; flex-direction:column; gap:11px}
@@ -1906,7 +1955,13 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
   .inst-palco{height:112px}
   .lunar-orb svg{width:108px; height:108px}
   .inst-reg{height:30px}
-  .inst-reg i{width:58px; top:13px}
+  /* 76, não 58: "MINGUANTE" mede 75 com o versalete espaçado da régua e vinha
+     cortado em "MINGUANT…", e "CRESCENTE" junto. As cinco marcas são caixas
+     centradas em pontos fixos do trilho, então alargá-las não move ninguém de
+     lugar; as duas das pontas são alinhadas pela borda e têm palavra curta
+     ("NOVA", 35 px numa caixa de 76), de modo que a tinta de uma fica a 19 px
+     da tinta da vizinha mesmo com as caixas quase se tocando. */
+  .inst-reg i{width:76px; top:13px}
   .inst-astro{width:70px; height:70px; margin:-35px 0 0 -35px}
   .inst-lua{width:60px; height:60px; margin:-30px 0 0 -30px}
   /* ===== a folha no telefone =====
@@ -1928,19 +1983,25 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
   .sheet-sec{margin-top:11px}
   .sheet-sec > h3{margin-bottom:7px}
   .sheet-grid{gap:6px}
-  /* Sete ou oito células em duas colunas custam uma linha a mais do que a
-     folha tem para dar — é o caso de uma só grade no app, a dos horários do
-     sol. A partir de sete itens ela passa a três colunas: os valores ali são
-     horários e ângulos, curtos o bastante para caber em 97 px, e foi por isso
-     que "Dourada da manhã" virou "Dourada, manhã" — oito pixels a mais e o
-     rótulo seria cortado, o que é pior do que uma palavra a menos. */
-  .sheet-grid:has(> :nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .sheet-i{padding:6px 10px 7px}
+  /* A grade dos horários do sol passava a três colunas a partir de sete itens,
+     pela conta de que o valor ali é hora ou ângulo e cabe em 97 px. A conta
+     estava errada: medida em 360 px, a coluna dá 84 px úteis, e o que não cabe
+     não é o valor, é o rótulo. "Meio-dia solar" pede 101, "Dourada, manhã"
+     pede 115. Quatro dos nove rótulos da folha do sol chegavam cortados, e em
+     390 px a coluna ainda só dá 95. Três colunas só serviriam a partir de
+     451 px de tela, que não é telefone nenhum. Então são duas, como no resto
+     do app, e a folha fica duas linhas mais alta numa página que rola. */
+  .sheet-i{padding:6px 7px 7px}
   .sheet-i i{margin-bottom:1px}
   .sheet-p{font-size:var(--fs-13)}
   .plot-axis{margin-top:4px}
   .sheet-phase{height:22px}
-  .sheet-moons{padding:10px 8px 9px}
+  /* Quatro luas lado a lado dão 71 px por legenda, e "Quarto minguante" pede
+     126: duas das quatro chegavam cortadas em "Quarto ming…", que é a metade
+     que importa. Em duas por linha cada uma fica com 155 e o nome inteiro
+     aparece. A fileira cresce uma linha, dentro de uma folha que rola. */
+  .sheet-moons{padding:10px 8px 9px; flex-wrap:wrap; row-gap:12px}
+  .sheet-moon{flex:1 1 calc(50% - 4px)}
   .sheet-ir, .sheet-nota{padding:9px 11px 10px}
 }
 
