@@ -25,9 +25,11 @@ Auditado em WCAG AA, sem falhas de contraste.
 
 ## O processo
 
-O projeto inteiro de UX está no Figma, com fundações, componentes, variantes, fluxos, estados e protótipo navegável:
+O processo inteiro está documentado: o problema e o benchmark de doze produtos, as nove decisões com o custo de cada uma, as fundações, a biblioteca de componentes, os fluxos, as telas anotadas região por região, os estados de erro e o responsivo.
 
-https://www.figma.com/design/sAAUg0jY3OksP25dVSfbhi/Meridiano
+**Sem precisar de Figma:** [processo/](processo/) traz as 49 pranchas em imagem, com índice.
+
+**No Figma, com protótipo navegável:** https://www.figma.com/design/sAAUg0jY3OksP25dVSfbhi/Meridiano
 
 ## Créditos
 
