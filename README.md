@@ -25,7 +25,9 @@ Auditado em WCAG AA, sem falhas de contraste.
 
 ## O processo
 
-O projeto inteiro de UX está em um arquivo público do Figma, com fundações, componentes, variantes, fluxos, estados e protótipo navegável.
+O projeto inteiro de UX está no Figma, com fundações, componentes, variantes, fluxos, estados e protótipo navegável:
+
+https://www.figma.com/design/sAAUg0jY3OksP25dVSfbhi/Meridiano
 
 ## Créditos
 
