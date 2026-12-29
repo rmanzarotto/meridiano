@@ -343,6 +343,18 @@ body{
   padding-left:var(--gutter); padding-right:var(--gutter-r); padding-block:20px 136px}
 @media (min-width:760px){.shell{padding-block:26px 140px}}
 
+/* ===== no toque, quem rola é o app, não a página =====
+   Com a página inteira rolando, o iPhone estica o documento no fim do gesto e
+   a barra do navegador muda de altura, e a dock ia junto. Aqui a página fica
+   parada e só o miolo rola: a dock mora fora dele. Só em tela de toque, porque
+   no computador a rolagem da página responde a espaço e PageDown sem foco. */
+@media screen and (pointer:coarse){
+  html,body{height:100%; overflow:hidden}
+  body{position:fixed; inset:0; width:100%}
+  .rolo{position:absolute; inset:0; z-index:3; overflow-x:hidden; overflow-y:auto;
+    overscroll-behavior:none; -webkit-overflow-scrolling:touch}
+}
+
 /* ===== vidro espesso: bisel que pega luz em cima, refração embaixo ===== */
 .glass{
   position:relative; border-radius:var(--r-lg);
@@ -2015,6 +2027,7 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
 <canvas id="pool" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
+<div class="rolo" id="rolo">
 <div class="shell">
   <header class="topbar">
     <button class="loc-btn" id="locBtn" aria-haspopup="dialog">
@@ -2227,6 +2240,7 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
       <span class="assina-c on-sky" data-sem-poca>Criado por <b>Rafael Manzarotto</b></span>
     </div>
   </footer>
+</div>
 </div>
 
 <nav class="dock" aria-label="Navegação principal">
@@ -4206,7 +4220,7 @@ function renderHours(){
     </button>`;
   }).join('');
   const active = box.querySelector('[aria-current="true"]');
-  if(active) active.scrollIntoView({inline:'center', block:'nearest', behavior: REDUCED?'auto':'smooth'});
+  if(active) centraHora(active);
   setasDasHoras();
 }
 
@@ -6141,6 +6155,8 @@ function moveThumb(){
   th.style.width = b.offsetWidth+'px';
   th.style.transform = `translateX(${b.offsetLeft}px)`;
 }
+// no toque quem rola é o .rolo; no computador, a página
+const aoTopo = () => [window, $('#rolo')].forEach(r => r.scrollTo({top:0, behavior: REDUCED?'auto':'smooth'}));
 function setView(v){
   if(S.view === v) return;
   S.view = v;
@@ -6155,9 +6171,9 @@ function setView(v){
   if(v==='radar') renderRadar();
   if(v==='locais') renderPlaces();
   try{ location.hash = v; }catch(err){}
-  scrollTo({top:0, behavior: REDUCED?'auto':'smooth'});
+  aoTopo();
 }
-dockBtns.forEach(b => b.addEventListener('click', ()=>setView(b.dataset.go)));
+dockBtns.forEach(b => b.addEventListener('click', ()=> S.view === b.dataset.go ? aoTopo() : setView(b.dataset.go)));
 addEventListener('resize', moveThumb);
 addEventListener('load', moveThumb);
 
@@ -6252,6 +6268,12 @@ function stopPlay(){
   S.playing = false; clearInterval(playT);
   $('#playBtn').setAttribute('aria-pressed','false'); $('#playLabel').innerHTML = ROTULO_PLAY;
 }
+/* Só a tira de horas anda. O scrollIntoView rolava também a página, e o app
+   abria com o topo cortado quando a tira caía na borda de baixo da tela. */
+function centraHora(h){
+  const box = $('#hours'), a = h.getBoundingClientRect(), b = box.getBoundingClientRect();
+  box.scrollBy({left: a.left + a.width/2 - b.left - b.width/2, behavior: REDUCED ? 'auto' : 'smooth'});
+}
 $('#playBtn').addEventListener('click', ()=>{
   if(S.playing){ stopPlay(); return; }
   S.playing = true;
@@ -6260,7 +6282,7 @@ $('#playBtn').addEventListener('click', ()=>{
     S.hour = dentroDoCiclo(S.hour+1);
     $('#hours').querySelectorAll('.hour').forEach(x => x.setAttribute('aria-current', String(+x.dataset.h === S.hour)));
     const a = $('#hours').querySelector('[aria-current="true"]');
-    if(a) a.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+    if(a) centraHora(a);
     renderHora();
   }, 1150);
 });
