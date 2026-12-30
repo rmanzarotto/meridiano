@@ -597,15 +597,7 @@ body{
    linha deitada a marca tem de caber na altura do texto, empilhada ela é o
    elemento principal e pode ocupar o dobro da área sem atropelar nada. */
 .assina-sigilo{display:block; flex:0 0 auto; width:24px; height:32px; overflow:visible}
-.assina-w{font-family:var(--font-display, inherit); font-size:var(--fs-13); font-weight:500;
-  letter-spacing:.26em; text-indent:.26em; text-transform:uppercase}
-/* O crédito encolheu de 12,5 para 11 px, mas quem o faz recuar não é o
-   tamanho: é a marca que passou a ocupar a linha de cima. Abaixo de 11 px já
-   não é discrição, é texto que não se lê. */
-.assina-c{font-size:var(--fs-12); letter-spacing:.02em; display:inline-block}
-.assina-c b{font-weight:600; color:inherit}
-@media (max-width:540px){.assina{margin:24px 0 0}
-  .assina-w{font-size:var(--fs-13)}}
+@media (max-width:540px){.assina{margin:24px 0 0}}
 
 .view{animation:viewIn .6s var(--ease) both}
 @keyframes viewIn{from{opacity:0; transform:translateY(14px) scale(.99); filter:blur(5px)}
@@ -2200,9 +2192,9 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
     <div class="assina-rule" aria-hidden="true"></div>
     <div class="assina-in">
       <span class="assina-m on-sky" data-sem-poca>
-        <!-- aria-hidden: a palavra ao lado já diz "Meridiano". Dar nome
-             acessível ao sigilo faria o leitor de tela anunciar duas vezes. -->
-        <svg class="assina-sigilo" viewBox="0 0 24 32" aria-hidden="true" focusable="false">
+        <!-- O símbolo fica sozinho. Sem palavra ao lado, ele mesmo diz o nome
+             para quem usa leitor de tela. -->
+        <svg class="assina-sigilo" viewBox="0 0 24 32" role="img" aria-label="Meridiano" focusable="false">
           <!-- Traçado refinado em dez/2026. Dois pesos em vez de quatro (1,35
                estrutura, 1,0 meridiano); o meridiano encurtado para ry 7.68, que
                o prende no polo e o solta nos flancos em vez de se fundir com o
@@ -2235,9 +2227,7 @@ html[data-noite="1"] .sheet-h{background:rgba(18,25,40,.985);
                 stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
           <path d="M12 30 3.9 27.55 12 25.1Z" fill="currentColor"/>
         </svg>
-        <span class="assina-w">Meridiano</span>
       </span>
-      <span class="assina-c on-sky" data-sem-poca>Criado por <b>Rafael Manzarotto</b></span>
     </div>
   </footer>
 </div>
