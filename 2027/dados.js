@@ -248,6 +248,8 @@ function dataFor(city){
       const t = tMin + (tMax-tMin)*f + (rnd()*1.1-.55);
       let hc = cond;
       if(rnd() < .16){ const ns = NEIGH[cond]||[cond]; hc = ns[Math.floor(rnd()*ns.length)]; }
+      /* a temperatura manda: neve so perto de zero, e chuva abaixo de zero vira neve */
+      if(hc==='snow' && t>2) hc = 'rain'; else if((hc==='rain'||hc==='drizzle') && t<=0) hc = 'snow';
       const isDay = h >= st.rise && h <= st.set;
       const wet = hc==='rain'||hc==='storm'||hc==='snow'||hc==='drizzle';
       const sunAlt = isDay ? Math.sin(((h-st.rise)/(st.set-st.rise))*Math.PI) : 0;
@@ -269,7 +271,7 @@ function dataFor(city){
     for(const hh of hours) hh.gust = Math.round(hh.wind*(1.3 + rnd()*.5));
 
     days.push({
-      date, cond, tMax:Math.max(...hours.map(x=>x.t)), tMin:Math.min(...hours.map(x=>x.t)),
+      date, cond: cond==='snow' && hours.filter(x=>x.c==='snow').length<6 ? 'rain' : cond, tMax:Math.max(...hours.map(x=>x.t)), tMin:Math.min(...hours.map(x=>x.t)),
       sunrise:st.rise, sunset:st.set, hours,
       pop: Math.max(...hours.map(x=>x.pop)),
       mm: +hours.reduce((a,b)=>a+b.mm,0).toFixed(1),

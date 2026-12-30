@@ -32,7 +32,7 @@ const horasHTML=d=>`<div class="horas" id="horas">${d.hours.map(x=>`<button clas
 const PECAS=[['vento','Vento','vento'],['mare','Maré','mare'],['chuva','Chuva','chuva'],['sol','Sol','sol'],['lua','Lua','lua'],['ar','Qualidade do ar','ar'],['uv','Índice UV','parcial'],['umidade','Umidade','gota'],['pressao','Pressão','pressao'],['visao','Visibilidade','nevoa']];
 function valor(k,a=atual()){ const {d,hh}=a, m=mareDa(E.cid,d,E.hora);
   switch(k){
-    case'vento':return[vel(entre('wind',a)),uv(),`De ${rosa(hh.dir)}, rajadas de ${vel(hh.gust)}`];
+    case'vento':return[vel(entre('wind',a)),uv(),`Do ${rosa(hh.dir)}, rajadas de ${vel(hh.gust)} ${uv()}`];
     case'mare':return m?[n1(m.h),'m',`${m.subindo?'Subindo':'Descendo'}, ${m.prox.alta?'cheia':'seca'} às ${hm(m.prox.t)}`]:null;
     case'chuva':return[Math.round(entre('pop',a)),'%',d.mm>0?`${n1(d.mm)} mm no dia todo`:"Sem chuva no dia"];
     case'sol':return[hm(d.sunset),'',`Nasceu às ${hm(d.sunrise)}`];
@@ -46,9 +46,9 @@ function valor(k,a=atual()){ const {d,hh}=a, m=mareDa(E.cid,d,E.hora);
 const pecasHTML=()=>PECAS.map(([k,n,i],j)=>{const v=valor(k);return v?`<button class="peca p-${k}" type="button" data-abre="${k}">${img(i)}<h3>${n}</h3><p data-v="${k}">${v[0]}<small> ${v[1]}</small></p><span data-s="${k}">${v[2]}</span></button>`:''}).join('');
 
 const TELAS={
-agora(){ const {d}=atual(); return topo()+`<section class="agora" aria-label="Tempo agora"><div class="vao"></div>${comando()}
+agora(){ const {d}=atual(); return topo()+`<section class="agora" aria-label="Tempo agora"><div class="vao"></div>${cfg.dica?`<div class="dica"><p>Arraste o sol pelo anel para ver outra hora.</p><button type="button" data-dica>Entendi</button></div>`:''}${comando()}
   <div class="medida"><p class="graus" id="graus"></p><div class="diz"><h1 class="cond" id="cond"></h1><p class="sens" id="sens"></p></div></div></section>
-  <div class="folha">${cfg.dica?`<div class="dica"><p>Arraste o sol pelo anel para ver outra hora. As setas e o botão Percorrer fazem o mesmo.</p><button type="button" data-dica>Entendi</button></div>`:''}${aviso(d)}<section><h2>Hora a hora</h2>${horasHTML(d)}</section>
+  <div class="folha">${aviso(d)}<section><h2>Hora a hora</h2>${horasHTML(d)}</section>
   <section><h2>Dentro da esfera</h2><div class="pecas">${pecasHTML()}</div></section>
   <p class="nota">Os números saem de um modelo simulado que roda no aparelho. Não use para decisões de segurança.</p></div>`; },
 previsao(){ const {D,d}=atual(), lo=Math.min(...D.days.map(x=>x.tMin)),hi=Math.max(...D.days.map(x=>x.tMax)),am=hi-lo;

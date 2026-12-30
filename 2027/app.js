@@ -11,11 +11,13 @@ function mede(ja){
   const w=innerWidth,h=innerHeight,v=E.vista; H0=h;
   const alvoEl=larga()?$('#palco'):rola; if(pega.parentNode!==alvoEl) alvoEl.appendChild(pega);
   const t=$('.topo')?.offsetHeight||62;
-  if(larga()){ A.R=Math.min(h*.345,w*.185); A.cx=w*.245; A.cy=h*.45; A.o=1; }
+  if(larga()){ A.R=Math.min(h*.345,w*.185); A.cx=w*.245; A.cy=h*.45; A.o=1; if(h<500){ A.R=Math.min(A.R,(h-130)/2.24); A.cy=(h-94)/2; } }
   else{
-    const R=Math.min((w/2-26)/1.12,(h-t-(v==="radar"?330:h<=700?292:325))/2.24); A.o=1;
-    if(v==='agora'||v==='radar'){ A.R=Math.max(92,R); A.cx=w/2; A.cy=t+A.R*1.12+24; const vao=$('.vao'); if(vao) vao.style.height=(A.R*2.24+58)+'px'; }
-    if(v==='previsao'){ A.R=Math.min(104,w*.27); A.cx=w-A.R*.86; A.cy=t+A.R*1.12+22; }
+    const R=Math.min((w/2-26)/1.12,(h-t-(v==="radar"?330:(h<=700?292:325)+(v==="agora"&&cfg.dica?88:0)))/2.24); A.o=1;
+    if(v==='agora'||v==='radar'){ A.R=Math.max(v==='agora'&&cfg.dica?74:92,R); A.cx=w/2; A.cy=t+A.R*1.12+24; const vao=$('.vao'); if(vao) vao.style.height=(A.R*2.24+58)+'px';
+      /* celular deitado: esfera a direita, controles a esquerda */
+      if(h<500){ A.R=Math.min(128,(h-130)/2.24); A.cx=w*.75; A.cy=(h-66)/2+6; if(vao) vao.style.height='0px'; } }
+    if(v==='previsao'){ A.R=Math.min(92,w*.225); A.cx=w-A.R*1.12-26; A.cy=t+A.R*1.12+16; }
     if(v==='locais'){ A.R=86; A.cx=w*.62; A.cy=-A.R*1.5; }
   }
   if(ja||calmo) Object.assign(G,A);
@@ -117,8 +119,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='play'){ if(E.toca) para(); else { E.toca=true; botao('#play',true,'Pausar'); } }
   else if(b.id==='playR'){ if(E.tocaR) paraR(); else { if(E.min>=120)E.min=0; E.tocaR=true; botao('#playR',true,'Pausar'); } }
   else if(s.min){ paraR(); E.min=clamp(Math.round(E.min/10)*10+ +s.min,0,120); radarTexto(); }
-  else if('dica' in s){ cfg.dica=false; grava(); b.closest('.dica').remove(); corpo.focus({preventScroll:true}); }
-  else if(s.dia){ const k=+s.dia; E.dia=k; E.hora=k?13:agoraReal(); const p=rola.scrollTop; monta(); rola.scrollTop=p; $(`[data-dia="${k}"]`).focus({preventScroll:true}); $('#fala').textContent=b.getAttribute('aria-label'); }
+  else if('dica' in s){ cfg.dica=false; grava(); b.closest('.dica').remove(); mede(); corpo.focus({preventScroll:true}); }
+  else if(s.dia){ const k=+s.dia; E.dia=k; E.hora=k?13:agoraReal(); const p=rola.scrollTop, y=b.getBoundingClientRect().top; monta(); rola.scrollTop=p; const n=$(`[data-dia="${k}"]`); rola.scrollTop+=n.getBoundingClientRect().top-y; n.focus({preventScroll:true}); $('#fala').textContent=b.getAttribute('aria-label'); }
   else if(s.cidade) cidade(s.cidade);
   else if(s.salva){ const i=cfg.fav.indexOf(s.salva); i<0?cfg.fav.push(s.salva):cfg.fav.splice(i,1); grava(); b.setAttribute('aria-pressed',i<0); b.setAttribute('aria-label',(i<0?'Remover ':'Salvar ')+CITIES.find(c=>c.id===s.salva).n); $('#fala').textContent=i<0?'Cidade salva':'Cidade removida'; }
   else if(s.filtro){ E.filtro=s.filtro; const p=rola.scrollTop,f=$('.fichas').scrollLeft; monta(); rola.scrollTop=p; $('.fichas').scrollLeft=f; $(`[data-filtro="${s.filtro}"]`).focus({preventScroll:true}); }
