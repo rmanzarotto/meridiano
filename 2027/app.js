@@ -19,7 +19,7 @@ function mede(ja){
     if(v==='locais'){ A.R=86; A.cx=w*.62; A.cy=-A.R*1.5; }
   }
   if(ja||calmo) Object.assign(G,A);
-  pega.style.height=(A.cy+A.R*1.3)+'px'; const c=pega.firstElementChild; c.setAttribute('cx',A.cx); c.setAttribute('cy',A.cy); c.setAttribute('r',A.R*1.12); c.setAttribute('stroke-width',54);
+  pega.style.height=(A.cy+A.R*1.3)+'px'; const c=pega.firstElementChild; c.setAttribute('cx',A.cx); c.setAttribute('cy',A.cy); c.setAttribute('r',A.R*1.12-8); c.setAttribute('stroke-width',78);
   pega.style.display=v==='agora'||(larga()&&v!=='radar')?'':'none';
 }
 const ang=h=>(h-12)/24*2*Math.PI;
@@ -134,9 +134,12 @@ rola.addEventListener('scroll',()=>rolagem=rola.scrollTop,{passive:true});
 
 /* arrastar o sol pelo anel */
 { const c=pega.firstElementChild; let on=false;
+  /* com o anel na mao, nada mais rola: nem a area por baixo, nem o embalo de uma rolagem anterior */
+  const trava=v=>{ on=v; rola.classList.toggle('presa',v); }, segura=e=>{ if(e.cancelable&&e.touches.length<2) e.preventDefault(); };
+  c.addEventListener('touchstart',segura,{passive:false}); c.addEventListener('touchmove',segura,{passive:false});
   const poeH=e=>{ const cy=A.cy-(larga()?0:rolagem); vaiHora(Math.round((Math.atan2(e.clientX-A.cx,cy-e.clientY)/(2*Math.PI)*24+12)*4)/4); };
-  c.addEventListener('pointerdown',e=>{ if(e.button)return; on=true; c.setPointerCapture(e.pointerId); poeH(e); }); c.addEventListener('pointermove',e=>on&&poeH(e));
-  for(const n of ['pointerup','pointercancel','lostpointercapture']) c.addEventListener(n,()=>on=false); }
+  c.addEventListener('pointerdown',e=>{ if(e.button)return; trava(true); c.setPointerCapture(e.pointerId); poeH(e); }); c.addEventListener('pointermove',e=>on&&poeH(e));
+  for(const n of ['pointerup','pointercancel','lostpointercapture']) c.addEventListener(n,()=>trava(false)); }
 /* puxar a gaveta para baixo pelo cabecalho; o botao Fechar faz o mesmo */
 { let y0=null,dy=0; gav.addEventListener('pointerdown',e=>{ if(larga()||e.target.closest('button')||!e.target.closest('.gav-t'))return; y0=e.clientY; dy=0; gav.setPointerCapture(e.pointerId); });
   gav.addEventListener('pointermove',e=>{ if(y0===null)return; dy=Math.max(0,e.clientY-y0); gav.style.transform=`translateY(${dy}px)`; });

@@ -13,7 +13,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .semgl{position:absolute;inset:0;background:linear-gradient(var(--f0),var(--f1))}
 .semgl::before{content:"";position:absolute;left:calc(var(--x) - var(--R)*1.12);top:calc(var(--y) - var(--R)*1.12);width:calc(var(--R)*2.24);height:calc(var(--R)*2.24);border-radius:50%;border:10px solid #f1dfb8}
 .semgl img{position:absolute;left:calc(var(--x) - var(--R)*.8);top:calc(var(--y) - var(--R)*.8);width:calc(var(--R)*1.6);height:auto}
-.rola{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}
+.rola{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}.rola.presa{overflow:hidden}
 .rola::-webkit-scrollbar,.horas::-webkit-scrollbar,.fichas::-webkit-scrollbar{display:none}
 main{position:relative;min-height:100%;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .pega{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;overflow:visible;z-index:2}
